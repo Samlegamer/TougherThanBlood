@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "tougherthanblood:blood_container"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "IBI",
+    "B#B",
+    "IBI"
+  ],
+  "result": {
+    "item": "tougherthanblood:antiblood_charm"
+  },
+  "show_notification": true
+}

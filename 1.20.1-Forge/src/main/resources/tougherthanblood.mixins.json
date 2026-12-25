@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "fr.toughasblood.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "tougherthanblood.refmap.json",
+  "mixins": [
+    "MixinPlayer"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

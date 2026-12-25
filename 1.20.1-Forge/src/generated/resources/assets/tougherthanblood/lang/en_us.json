@@ -1,0 +1,22 @@
+{
+  "block.tougherthanblood.blood_deepslate_ore": "Blood Deepslate Ore",
+  "block.tougherthanblood.blood_ore": "Blood Ore",
+  "death.attack.bleeding": "%s bled to death",
+  "death.attack.bleeding.player": "%s bled to death",
+  "item.fourleaf_clover.tooltip1": "Give Luck",
+  "item.fourleaf_clover.tooltip2": "1/4 chance of preventing blood loss",
+  "item.tougherthanblood.antiblood_charm": "Antiblood Charm",
+  "item.tougherthanblood.blood_container": "Blood Container",
+  "item.tougherthanblood.blood_crystal": "Blood Crystal",
+  "item.tougherthanblood.diamond_blood_catheter_empty": "Diamond Blood Catheter",
+  "item.tougherthanblood.diamond_blood_catheter_full": "Diamond Blood Catheter",
+  "item.tougherthanblood.four_leaf_clover": "Four Leaf Clover",
+  "item.tougherthanblood.gold_blood_catheter_empty": "Gold Blood Catheter",
+  "item.tougherthanblood.gold_blood_catheter_full": "Gold Blood Catheter",
+  "item.tougherthanblood.hyper_antiblood_charm": "Hyper Antiblood Charm",
+  "item.tougherthanblood.iron_blood_catheter_empty": "Iron Blood Catheter",
+  "item.tougherthanblood.iron_blood_catheter_full": "Iron Blood Catheter",
+  "item.tougherthanblood.master_antiblood_charm": "Master Antiblood Charm",
+  "item.tougherthanblood.super_antiblood_charm": "Super Antiblood Charm",
+  "itemGroup.toughasblood": "Tougher Than Blood"
+}
