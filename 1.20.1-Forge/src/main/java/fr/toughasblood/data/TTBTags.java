@@ -7,7 +7,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -18,8 +17,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class TTBTags {
-    public static final TagKey<Item> ANTIBLOODS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(TougherThanBlood.MODID, "antibloods"));
-    public static final TagKey<Item> TOTEMS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(TougherThanBlood.MODID, "totems"));
+    public static final TagKey<Item> ANTIBLOODS = TagKey.create(Registries.ITEM, TougherThanBlood.makeRLTTB("antibloods"));
+    public static final TagKey<Item> TOTEMS = TagKey.create(Registries.ITEM, TougherThanBlood.makeRLTTB("totems"));
 
     public static class Blocks extends BlockTagsProvider {
 

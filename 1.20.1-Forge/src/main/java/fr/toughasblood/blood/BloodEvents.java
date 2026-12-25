@@ -127,7 +127,7 @@ public class BloodEvents
                         blood.gainBloodOfUndying();
                     }
 
-                    if(blood.getBloodLevel() <= 0) {
+                    if(blood.getBloodLevel() <= 0.99f) {
                         Holder<DamageType> bleedingType = player.level().registryAccess()
                                 .registryOrThrow(Registries.DAMAGE_TYPE)
                                 .getHolderOrThrow(TTBDamages.BLEEDING_REGISTRY);

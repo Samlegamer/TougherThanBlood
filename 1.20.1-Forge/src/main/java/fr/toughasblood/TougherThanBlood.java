@@ -11,6 +11,7 @@ import fr.toughasblood.data.TTBBlockLootTables;
 import fr.toughasblood.data.TTBRecipes;
 import fr.toughasblood.data.TTBTags;
 import fr.toughasblood.item.TTBItemsRegistry;
+import fr.toughasblood.loot_modifiers.TTBLootRegistry;
 import fr.toughasblood.network.BloodNetwork;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,7 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -54,6 +56,7 @@ public class TougherThanBlood
         TTBItemsRegistry.REGISTER.register(context.getModEventBus());
         TTBBlocksRegistry.REGISTER.register(context.getModEventBus());
         TABS.register(context.getModEventBus());
+        TTBLootRegistry.SERIALIZERS.register(context.getModEventBus());
         MinecraftForge.EVENT_BUS.register(BloodEvents.class);
         if(ModList.get().isLoaded("firstaid")){
             MinecraftForge.EVENT_BUS.register(FirstAidCompat.class);
@@ -110,5 +113,15 @@ public class TougherThanBlood
             generator.addProvider(true, blockTags);
             generator.addProvider(true, new TTBTags.Items(packOutput, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
         }
+    }
+
+    public static ResourceLocation fromNamespaceAndPath(String namespace, String path)
+    {
+        return new ResourceLocation(namespace, path);
+    }
+
+    public static ResourceLocation makeRLTTB(String path)
+    {
+        return fromNamespaceAndPath(MODID, path);
     }
 }

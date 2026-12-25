@@ -21,7 +21,7 @@ import net.minecraftforge.fml.common.Mod;
 public class TTBEffects
 {
     private static final ResourceLocation BLOOD_SHADER =
-            ResourceLocation.fromNamespaceAndPath(TougherThanBlood.MODID, "shaders/post/blood_lag.json");
+            TougherThanBlood.makeRLTTB("shaders/post/blood_lag.json");
 
     @SubscribeEvent
     public static void onPlayerTick(LivingEvent.LivingTickEvent event)

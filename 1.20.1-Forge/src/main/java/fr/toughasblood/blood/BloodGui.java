@@ -13,9 +13,9 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 @OnlyIn(Dist.CLIENT)
 public class BloodGui implements IGuiOverlay {
     private static final ResourceLocation BLOOD_BAR_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(TougherThanBlood.MODID, "textures/gui/blood_bar.png");
+            TougherThanBlood.makeRLTTB("textures/gui/blood_bar.png");
     private static final ResourceLocation BLOOD_BAR_BACKGROUND_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(TougherThanBlood.MODID, "textures/gui/blood_full.png");
+            TougherThanBlood.makeRLTTB("textures/gui/blood_full.png");
     private static final int TEXTURE_SIZE = 22;
     private static final int BLOOD_FILL_HEIGHT = 20;
     private static final int BLOOD_FILL_TOP = 1;

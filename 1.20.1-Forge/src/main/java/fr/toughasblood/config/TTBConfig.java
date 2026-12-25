@@ -9,10 +9,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.ForgeConfigSpec;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 
 public class TTBConfig
 {
@@ -28,6 +26,11 @@ public class TTBConfig
     public static final ForgeConfigSpec.BooleanValue BLOOD_BYPASS_ARMOR;
     public static final ForgeConfigSpec.BooleanValue BLOOD_VISUAL_EFFECT;
     public static final ForgeConfigSpec.DoubleValue BLOOD_VISUAL_EFFECT_PERCENTAGE;
+
+    public static final ForgeConfigSpec.DoubleValue ANTIBLOOD_CHARM_DUNGEON_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue BLOOD_CRYSTAL_DUNGEON_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue BLOOD_CONTAINER_DUNGEON_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue FOUR_LEAF_CLOVER_DUNGEON_CHANCE;
 
     public static final ForgeConfigSpec.IntValue IRON_BLOOD_CATHETER_GAIN;
     public static final ForgeConfigSpec.IntValue IRON_BLOOD_CATHETER_HEART_LOOSE;
@@ -89,8 +92,8 @@ public class TTBConfig
                 .defineInRange("gain_blood_of_undying", 25, 1, 999);
 
         BLOOD_DAMAGE_MULTIPLIER = BUILDER
-                .comment("Set the multiplier of blood loose")
-                .defineInRange("blood_damage_multiplier", 3.0, 1.0, 999.0);
+                .comment("Set the multiplier of blood loose 1.30 = 30% | 2.0 = 100%")
+                .defineInRange("blood_damage_multiplier", 1.30, 1.0, 2.0);
 
         BLOOD_BYPASS_ARMOR = BUILDER
                 .comment("Set true for allowing blood loose bypass armor")
@@ -103,6 +106,22 @@ public class TTBConfig
         BLOOD_VISUAL_EFFECT_PERCENTAGE = BUILDER
                 .comment("Set the percentage of blood remaining for active the blood lag effect")
                 .defineInRange("blood_visual_effect_percentage", 0.25, 0.05, 0.95);
+
+        ANTIBLOOD_CHARM_DUNGEON_CHANCE = BUILDER
+                .comment("Set the percentage of chance to dungeon chest generate a antiblood charm")
+                .defineInRange("antiblood_charm_dungeon_chance", 0.30, 0.01, 1.0);
+
+        BLOOD_CRYSTAL_DUNGEON_CHANCE = BUILDER
+                .comment("Set the percentage of chance to dungeon chest generate a blood crystal")
+                .defineInRange("blood_crystal_dungeon_chance", 0.50, 0.01, 1.0);
+
+        BLOOD_CONTAINER_DUNGEON_CHANCE = BUILDER
+                .comment("Set the percentage of chance to dungeon chest generate a blood container")
+                .defineInRange("blood_container_dungeon_chance", 0.20, 0.01, 1.0);
+
+        FOUR_LEAF_CLOVER_DUNGEON_CHANCE = BUILDER
+                .comment("Set the percentage of chance to dungeon chest generate a four leaf clover")
+                .defineInRange("four_leaf_clover_dungeon_chance", 0.10, 0.01, 1.0);
 
         IRON_BLOOD_CATHETER_GAIN = BUILDER
                 .comment("Set the blood gain of iron blood catheter")
