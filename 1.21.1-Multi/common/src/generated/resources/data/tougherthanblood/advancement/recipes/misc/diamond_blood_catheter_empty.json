@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blood_container": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tougherthanblood:blood_container"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tougherthanblood:diamond_blood_catheter_empty"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blood_container"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tougherthanblood:diamond_blood_catheter_empty"
+    ]
+  }
+}

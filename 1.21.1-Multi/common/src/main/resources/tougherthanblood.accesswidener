@@ -1,0 +1,5 @@
+accessWidener v2 named
+
+accessible field net/minecraft/world/effect/MobEffectInstance duration I
+
+accessible method net/minecraft/client/renderer/GameRenderer loadEffect (Lnet/minecraft/resources/ResourceLocation;)V

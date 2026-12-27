@@ -1,0 +1,83 @@
+plugins {
+    id 'multiloader-loader'
+    id 'fabric-loom'
+}
+
+repositories {
+    maven {
+        name = "TerraformersMC"
+        url = "https://maven.terraformersmc.com/"
+    }
+    maven {
+        name = "Ladysnake Libs"
+        url = 'https://maven.ladysnake.org/releases'
+    }
+    maven {
+        url "https://cursemaven.com"
+    }
+    maven {
+        name = "Fuzs Mod Resources"
+        url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
+    }
+    maven { url = 'https://maven.neoforged.net/releases' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    modImplementation "dev.emi:trinkets:3.10.0"
+    modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-base:6.0.0"
+    modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-entity:6.0.0"
+    include "org.ladysnake.cardinal-components-api:cardinal-components-base:6.0.0"
+    include "org.ladysnake.cardinal-components-api:cardinal-components-entity:6.0.0"
+    modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:21.1.6"
+
+    modCompileOnly "curse.maven:tough-as-nails-246391:5833253"
+    modCompileOnly "curse.maven:glitchcore-955399:8109791"
+    modCompileOnly "curse.maven:enhancedvisuals-255389:10405620"
+    modCompileOnly "curse.maven:creativecore-257814:10405608"
+
+    //modRuntimeOnly "curse.maven:tough-as-nails-246391:5833253"
+    //modRuntimeOnly "curse.maven:glitchcore-955399:8109791"
+    //modRuntimeOnly "curse.maven:enhancedvisuals-255389:10405620"
+    //modRuntimeOnly "curse.maven:creativecore-257814:10405608"
+    //api "net.neoforged:bus:7.2.+"
+    //include "net.neoforged:bus:7.2.+"
+
+    include implementation("net.jodah:typetools:0.6.3")
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    srcDir project(':common').file('src/generated/resources')
+}
+
+loom {
+    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
+    if (aw.exists()) {
+        accessWidenerPath.set(aw)
+    }
+    mixin {
+        defaultRefmapName.set("${mod_id}.refmap.json")
+    }
+    runs {
+        client {
+            client()
+            setConfigName('Fabric Client')
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            setConfigName('Fabric Server')
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
+    }
+}

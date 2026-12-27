@@ -1,0 +1,78 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+}
+
+evaluationDependsOn(':common')
+
+neoForge {
+    version = neoforge_version
+    // Automatically enable neoforge AccessTransformers if the file exists
+    def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+    parchment {
+        minecraftVersion = parchment_minecraft
+        mappingsVersion = parchment_version
+    }
+    runs {
+        configureEach {
+            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+            ideName = "NeoForge ${it.name.capitalize()} (${project.path})" // Unify the run config names with fabric
+        }
+        client {
+            client()
+        }
+        data {
+            data()
+            programArguments.addAll(
+                    '--mod', project.mod_id,
+                    '--all',
+                    '--output', rootProject.project(':common').file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', rootProject.project(':common').file('src/main/resources/').getAbsolutePath()
+            )
+        }
+        server {
+            server()
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet rootProject.project(':common').sourceSets.main
+        }
+    }
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    srcDir project(':common').file('src/generated/resources')
+}
+
+repositories {
+    maven {
+        name = "Illusive Soulworks maven"
+        url = "https://maven.theillusivec4.top/"
+    }
+    maven {
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+}
+
+dependencies {
+    compileOnly "top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1:api"
+    compileOnly "curse.maven:tough-as-nails-246391:5833252"
+    compileOnly "curse.maven:glitchcore-955399:8109792"
+    compileOnly "curse.maven:enhancedvisuals-255389:10405433"
+    compileOnly "curse.maven:creativecore-257814:10385702"
+
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1"
+    //runtimeOnly "curse.maven:tough-as-nails-246391:5833252"
+    //runtimeOnly "curse.maven:glitchcore-955399:8109792"
+    //runtimeOnly "curse.maven:enhancedvisuals-255389:10405433"
+    //runtimeOnly "curse.maven:creativecore-257814:10385702"
+}

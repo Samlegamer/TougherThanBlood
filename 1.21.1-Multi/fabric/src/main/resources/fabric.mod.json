@@ -1,0 +1,41 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "homepage": "https://www.curseforge.com/minecraft/mc-mods/tougher-than-blood",
+        "sources": "https://github.com/Samlegamer/TougherThanBlood/issues"
+    },
+    "license": "${license}",
+    "icon": "logo.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "fr.toughasblood.TougherThanBloodFabric"
+        ],
+        "client": [
+            "fr.toughasblood.TTBClient"
+        ]
+    },
+    "mixins": [
+        "${mod_id}.fabric.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric-api": "*",
+        "minecraft": "${minecraft_version}",
+        "java": ">=${java_version}",
+        "trinkets": ">=3.10.0",
+        "forgeconfigapiport": ">=21.1.6"
+    },
+    "suggests": {
+        "another-mod": "*"
+    },
+    "accessWidener": "${mod_id}.accesswidener"
+}
+  
