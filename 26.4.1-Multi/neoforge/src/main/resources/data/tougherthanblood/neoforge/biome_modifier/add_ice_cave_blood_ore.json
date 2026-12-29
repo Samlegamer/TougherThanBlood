@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:ice_caves",
+  "features": "tougherthanblood:ice_cave_blood_ore",
+  "step": "underground_ores"
+}

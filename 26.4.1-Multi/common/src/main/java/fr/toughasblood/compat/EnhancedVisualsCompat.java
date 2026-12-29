@@ -1,0 +1,70 @@
+package fr.toughasblood.compat;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import team.creative.creativecore.common.config.premade.curve.DecimalCurve;
+import team.creative.enhancedvisuals.common.handler.VisualHandlers;
+
+public final class EnhancedVisualsCompat
+{
+    private static int heartbeatTicks;
+
+    private EnhancedVisualsCompat()
+    {
+    }
+
+    public static void updateHeartbeat(Minecraft mc, Player player, float bloodPercentage,
+                                       float bloodVisualEffectPercentage)
+    {
+        if (mc.isPaused() || !player.isAlive()) {
+            resetHeartbeat();
+            return;
+        }
+
+        var heartbeat = VisualHandlers.HEARTBEAT;
+        float intensity = Mth.clampedLerp(
+                (bloodVisualEffectPercentage - bloodPercentage) / bloodVisualEffectPercentage * 2.0F,
+                0.0F,
+                0.7F);
+
+        if (heartbeatTicks <= 0) {
+            heartbeatTicks = (int) (bloodPercentage * heartbeat.heartbeatTimeFactor + heartbeat.minHeartbeatLength);
+            heartbeat.addVisualFadeOut(
+                    heartbeat.lowhealth,
+                    heartbeat,
+                    new DecimalCurve(
+                            0,
+                            intensity * heartbeat.heartbeatOverlayIntensity,
+                            heartbeat.heartbeatOverlayDuration,
+                            0));
+            heartbeat.addVisualFadeOut(
+                    heartbeat.blur,
+                    heartbeat,
+                    new DecimalCurve(
+                            0,
+                            intensity * heartbeat.heartbeatBlurIntensity,
+                            heartbeat.heartbeatBlurDuration,
+                            0));
+            heartbeat.playSound(Identifier.tryBuild("enhancedvisuals", "heartbeatout"), heartbeat.heartbeatVolume);
+        } else if (heartbeatTicks == 5) {
+            heartbeat.addVisualFadeOut(
+                    heartbeat.blur,
+                    heartbeat,
+                    new DecimalCurve(
+                            0,
+                            intensity * heartbeat.heartbeatBlurIntensity,
+                            heartbeat.heartbeatBlurDuration,
+                            0));
+            heartbeat.playSound(Identifier.tryBuild("enhancedvisuals", "heartbeatin"), heartbeat.heartbeatVolume);
+        }
+
+        heartbeatTicks--;
+    }
+
+    public static void resetHeartbeat()
+    {
+        heartbeatTicks = 0;
+    }
+}

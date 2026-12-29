@@ -1,0 +1,22 @@
+{
+  "block.tougherthanblood.blood_deepslate_ore": "Minerai de sang des abîmes",
+  "block.tougherthanblood.blood_ore": "Minerai de sang",
+  "death.attack.bleeding": "%s s'est vidé de son sang",
+  "death.attack.bleeding.player": "%s s'est vidé de son sang",
+  "item.fourleaf_clover.tooltip1": "Porte chance",
+  "item.fourleaf_clover.tooltip2": "1 chance sur 4 de ne pas perdre de sang",
+  "item.tougherthanblood.antiblood_charm": "Amulette anti-saignement",
+  "item.tougherthanblood.blood_container": "Réceptacle de sang",
+  "item.tougherthanblood.blood_crystal": "Crystal de sang",
+  "item.tougherthanblood.diamond_blood_catheter_empty": "Cathéter sanguin en diamant",
+  "item.tougherthanblood.diamond_blood_catheter_full": "Cathéter sanguin en diamant",
+  "item.tougherthanblood.four_leaf_clover": "Trèfle à quatre feuilles",
+  "item.tougherthanblood.gold_blood_catheter_empty": "Cathéter sanguin en or",
+  "item.tougherthanblood.gold_blood_catheter_full": "Cathéter sanguin en or",
+  "item.tougherthanblood.hyper_antiblood_charm": "Hyper Amulette anti-saignement",
+  "item.tougherthanblood.iron_blood_catheter_empty": "Cathéter sanguin en fer",
+  "item.tougherthanblood.iron_blood_catheter_full": "Cathéter sanguin en fer",
+  "item.tougherthanblood.master_antiblood_charm": "Amulette anti-saignement de maître",
+  "item.tougherthanblood.super_antiblood_charm": "Super Amulette anti-saignement",
+  "itemGroup.toughasblood": "Tougher Than Blood"
+}

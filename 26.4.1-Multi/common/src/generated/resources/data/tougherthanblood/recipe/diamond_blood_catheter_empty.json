@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "tougherthanblood:blood_container",
+    "G": "minecraft:glass",
+    "I": "minecraft:diamond"
+  },
+  "pattern": [
+    "GGG",
+    "G#G",
+    "GIG"
+  ],
+  "result": {
+    "id": "tougherthanblood:diamond_blood_catheter_empty"
+  }
+}

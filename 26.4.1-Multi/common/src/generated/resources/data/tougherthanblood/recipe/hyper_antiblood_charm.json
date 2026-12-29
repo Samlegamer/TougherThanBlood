@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "tougherthanblood:blood_container",
+    "B": "minecraft:diamond_block",
+    "I": "minecraft:diamond"
+  },
+  "pattern": [
+    "IBI",
+    "B#B",
+    "IBI"
+  ],
+  "result": {
+    "id": "tougherthanblood:hyper_antiblood_charm"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:netherite_ingot",
+  "base": "tougherthanblood:hyper_antiblood_charm",
+  "result": {
+    "id": "tougherthanblood:master_antiblood_charm"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

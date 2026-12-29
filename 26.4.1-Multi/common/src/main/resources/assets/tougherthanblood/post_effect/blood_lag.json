@@ -1,0 +1,132 @@
+{
+  "targets": {
+    "swap1": {},
+    "swap2": {},
+    "previous": {
+      "persistent": true
+    }
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "tougherthanblood:post/blood_color",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "swap1",
+      "uniforms": {
+        "ColorConfig": [
+          {
+            "name": "ColorScale",
+            "type": "vec3",
+            "value": [ 0.72, 0.72, 0.72 ]
+          },
+          {
+            "name": "Saturation",
+            "type": "float",
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "tougherthanblood:post/phosphor",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap1"
+        },
+        {
+          "sampler_name": "Prev",
+          "target": "previous"
+        }
+      ],
+      "output": "swap2",
+      "uniforms": {
+        "PhosphorConfig": [
+          {
+            "name": "Phosphor",
+            "type": "vec3",
+            "value": [ 0.98, 0.98, 0.98 ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap2"
+        }
+      ],
+      "output": "previous",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [ 1.0, 1.0, 1.0, 1.0 ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "minecraft:post/box_blur",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap2",
+          "bilinear": true
+        }
+      ],
+      "output": "swap1",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [ 1.0, 0.0 ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "minecraft:post/box_blur",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap1",
+          "bilinear": true
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [ 0.0, 1.0 ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 22.0
+          }
+        ]
+      }
+    }
+  ]
+}
